@@ -41,4 +41,39 @@ public class ProductDAO {
             product.getCategory()
         );
     }
+    public boolean hasLinkedRecords(int productId) {
+
+    String sql = """
+        SELECT
+            (SELECT COUNT(*)
+             FROM stock_batches
+             WHERE product_id = ?) +
+            (SELECT COUNT(*)
+             FROM sales s
+             JOIN stock_batches b
+                 ON s.batch_id = b.batch_id
+             WHERE b.product_id = ?) +
+            (SELECT COUNT(*)
+             FROM waste_records w
+             JOIN stock_batches b
+                 ON w.batch_id = b.batch_id
+             WHERE b.product_id = ?)
+        """;
+
+    Integer count = jdbcTemplate.queryForObject(
+        sql,
+        Integer.class,
+        productId,
+        productId,
+        productId
+    );
+
+    return count != null && count > 0;
+}
+public int deleteProduct(int productId) {
+
+    String sql = "DELETE FROM products WHERE product_id = ?";
+
+    return jdbcTemplate.update(sql, productId);
+}
 }

@@ -22,4 +22,18 @@ public class ProductService {
     public int addProduct(Product product) {
         return productDAO.addProduct(product);
     }
+    public String deleteProduct(int productId) {
+
+    if (productDAO.hasLinkedRecords(productId)) {
+        return "Cannot delete this product because it has stock, sales, or waste records.";
+    }
+
+    int rowsDeleted = productDAO.deleteProduct(productId);
+
+    if (rowsDeleted > 0) {
+        return "Product deleted successfully!";
+    }
+
+    return "Product not found.";
+}
 }

@@ -113,6 +113,35 @@ const [wastedAmount, setWastedAmount] = useState("");
         setCategory("");
       });
   };
+  // Delete Product
+const deleteProduct = (product) => {
+  const confirmed = window.confirm(
+    `Are you sure you want to delete "${product.productName}"?`
+  );
+
+  if (!confirmed) {
+    return;
+  }
+
+  fetch(`http://localhost:8080/products/${product.productId}`, {
+    method: "DELETE"
+  })
+    .then(response => response.text())
+    .then(message => {
+      alert(message);
+
+      // Refresh products only after successful deletion
+      if (message === "Product deleted successfully!") {
+        fetch("http://localhost:8080/products")
+          .then(response => response.json())
+          .then(data => setProducts(data));
+      }
+    })
+    .catch(error => {
+      console.error("Error deleting product:", error);
+      alert("Could not delete the product. Please check the backend.");
+    });
+};
 
   // Add Stock
   const addStock = () => {
@@ -134,19 +163,16 @@ const [wastedAmount, setWastedAmount] = useState("");
 
   if (expiryMethod === "shelfLife") {
 
-    if (shelfLife === "") {
+    if (shelfLife === "" || Number(shelfLife) <= 0) {
       alert("Please enter the shelf life.");
       return;
     }
 
-    const date = new Date(purchaseDate);
+    const date = new Date(`${purchaseDate}T12:00:00`);
 
-    date.setDate(
-      date.getDate() + Number(shelfLife)
-    );
+date.setDate(date.getDate() + Number(shelfLife));
 
-    finalExpiryDate =
-      date.toISOString().split("T")[0];
+finalExpiryDate = date.toISOString().split("T")[0];
   }
 
 
@@ -943,46 +969,41 @@ const expiryNotifications = expiring.map(batch => {
 
 
                 <div className="table-wrapper">
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Product</th>
+        <th>Category</th>
+        <th>Action</th>
+      </tr>
+    </thead>
 
-                  <table>
+    <tbody>
+      {products.map(product => (
+        <tr key={product.productId}>
+          <td>#{product.productId}</td>
 
-                    <thead>
+          <td>
+            <strong>{product.productName}</strong>
+          </td>
 
-                      <tr>
-                        <th>ID</th>
-                        <th>Product</th>
-                        <th>Category</th>
-                      </tr>
+          <td>{product.category}</td>
 
-                    </thead>
-
-                    <tbody>
-
-                      {products.map(product => (
-
-                        <tr key={product.productId}>
-
-                          <td>#{product.productId}</td>
-
-                          <td>
-                            <strong>
-                              {product.productName}
-                            </strong>
-                          </td>
-
-                          <td>
-                            {product.category}
-                          </td>
-
-                        </tr>
-
-                      ))}
-
-                    </tbody>
-
-                  </table>
-
-                </div>
+          <td>
+            <button
+              className="delete-button"
+              onClick={() => deleteProduct(product)}
+            >
+              <Trash2 size={16} />
+              Delete
+            </button>
+          </td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
 
               </section>
 
