@@ -56,27 +56,27 @@ const [wastedAmount, setWastedAmount] = useState("");
 
   useEffect(() => {
 
-    fetch("http://localhost:8080/dashboard/summary")
+    fetch("https://smartshelf-backend-t5t0.onrender.com/dashboard/summary")
       .then(response => response.json())
       .then(data => setDashboard(data));
 
-    fetch("http://localhost:8080/products")
+    fetch("https://smartshelf-backend-t5t0.onrender.com/products")
       .then(response => response.json())
       .then(data => setProducts(data));
 
-    fetch("http://localhost:8080/stock-batches/expiring")
+    fetch("https://smartshelf-backend-t5t0.onrender.com/stock-batches/expiring")
       .then(response => response.json())
       .then(data => setExpiring(data));
 
-    fetch("http://localhost:8080/stock-batches")
+    fetch("https://smartshelf-backend-t5t0.onrender.com/stock-batches")
       .then(response => response.json())
       .then(data => setStock(data));
 
-    fetch("http://localhost:8080/sales")
+    fetch("https://smartshelf-backend-t5t0.onrender.com/sales")
       .then(response => response.json())
       .then(data => setSales(data));
 
-    fetch("http://localhost:8080/waste")
+    fetch("https://smartshelf-backend-t5t0.onrender.com/waste")
       .then(response => response.json())
       .then(data => setWaste(data));
 
@@ -90,7 +90,7 @@ const [wastedAmount, setWastedAmount] = useState("");
       return;
     }
 
-    fetch("http://localhost:8080/products", {
+    fetch("https://smartshelf-backend-t5t0.onrender.com/products", {
       method: "POST",
       headers: {
         "Content-Type": "application/json"
@@ -105,7 +105,7 @@ const [wastedAmount, setWastedAmount] = useState("");
 
         alert(data);
 
-        fetch("http://localhost:8080/products")
+        fetch("https://smartshelf-backend-t5t0.onrender.com/products")
           .then(response => response.json())
           .then(data => setProducts(data));
 
@@ -123,7 +123,7 @@ const deleteProduct = (product) => {
     return;
   }
 
-  fetch(`http://localhost:8080/products/${product.productId}`, {
+  fetch(`https://smartshelf-backend-t5t0.onrender.com/products/${product.productId}`, {
     method: "DELETE"
   })
     .then(response => response.text())
@@ -132,7 +132,7 @@ const deleteProduct = (product) => {
 
       // Refresh products only after successful deletion
       if (message === "Product deleted successfully!") {
-        fetch("http://localhost:8080/products")
+        fetch("https://smartshelf-backend-t5t0.onrender.com/products")
           .then(response => response.json())
           .then(data => setProducts(data));
       }
@@ -184,7 +184,7 @@ finalExpiryDate = date.toISOString().split("T")[0];
     alert("Please enter the expiry date.");
     return;
   }
-fetch("http://localhost:8080/stock-batches", {
+fetch("https://smartshelf-backend-t5t0.onrender.com/stock-batches", {
   method: "POST",
   headers: {
     "Content-Type": "application/json"
@@ -203,12 +203,12 @@ fetch("http://localhost:8080/stock-batches", {
     alert(data);
 
     // Refresh inventory
-    fetch("http://localhost:8080/stock-batches")
+    fetch("https://smartshelf-backend-t5t0.onrender.com/stock-batches")
       .then(response => response.json())
       .then(data => setStock(data));
 
     // Refresh expiring products
-    fetch("http://localhost:8080/stock-batches/expiring")
+    fetch("https://smartshelf-backend-t5t0.onrender.com/stock-batches/expiring")
       .then(response => response.json())
       .then(data => setExpiring(data));
 
@@ -234,7 +234,7 @@ fetch("http://localhost:8080/stock-batches", {
       return;
     }
 
-    fetch("http://localhost:8080/sales", {
+    fetch("https://smartshelf-backend-t5t0.onrender.com/sales", {
       method: "POST",
       headers: {
         "Content-Type": "application/json"
@@ -251,21 +251,21 @@ fetch("http://localhost:8080/stock-batches", {
         alert(data);
 
         // Refresh sales
-        fetch("http://localhost:8080/sales")
+        fetch("https://smartshelf-backend-t5t0.onrender.com/sales")
           .then(response => response.json())
           .then(data => {
             setSales(data);
           });
 
         // Refresh stock
-        fetch("http://localhost:8080/stock-batches")
+        fetch("https://smartshelf-backend-t5t0.onrender.com/stock-batches")
           .then(response => response.json())
           .then(data => {
             setStock(data);
           });
 
         // Refresh expiring products
-        fetch("http://localhost:8080/stock-batches/expiring")
+        fetch("https://smartshelf-backend-t5t0.onrender.com/stock-batches/expiring")
           .then(response => response.json())
           .then(data => {
             setExpiring(data);
@@ -292,7 +292,7 @@ fetch("http://localhost:8080/stock-batches", {
       return;
     }
 
-    fetch("http://localhost:8080/waste", {
+    fetch("https://smartshelf-backend-t5t0.onrender.com/waste", {
       method: "POST",
       headers: {
         "Content-Type": "application/json"
@@ -311,28 +311,28 @@ fetch("http://localhost:8080/stock-batches", {
         alert(data);
 
         // Refresh waste records
-        fetch("http://localhost:8080/waste")
+        fetch("https://smartshelf-backend-t5t0.onrender.com/waste")
           .then(response => response.json())
           .then(data => {
             setWaste(data);
           });
 
         // Refresh stock
-        fetch("http://localhost:8080/stock-batches")
+        fetch("https://smartshelf-backend-t5t0.onrender.com/stock-batches")
           .then(response => response.json())
           .then(data => {
             setStock(data);
           });
 
         // Refresh expiring products
-        fetch("http://localhost:8080/stock-batches/expiring")
+        fetch("https://smartshelf-backend-t5t0.onrender.com/stock-batches/expiring")
           .then(response => response.json())
           .then(data => {
             setExpiring(data);
           });
 
         // Refresh dashboard
-        fetch("http://localhost:8080/dashboard/summary")
+        fetch("https://smartshelf-backend-t5t0.onrender.com/dashboard/summary")
           .then(response => response.json())
           .then(data => {
             setDashboard(data);
